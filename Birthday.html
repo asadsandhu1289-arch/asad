@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday ❤️</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #090914;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 25px;
+    background:
+    radial-gradient(circle at top, #492052, transparent 50%),
+    #090914;
+}
+
+h1 {
+    font-size: clamp(45px, 10vw, 85px);
+    background: linear-gradient(90deg, #ff77b7, #b69aff);
+    color: transparent;
+    background-clip: text;
+    margin: 25px 0;
+}
+
+h2 {
+    color: #ff9acb;
+    margin-bottom: 20px;
+}
+
+p {
+    color: #d6cce5;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 600px;
+}
+
+button {
+    padding: 14px 25px;
+    margin: 20px 8px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(90deg, #ff77b7, #b69aff);
+    color: #160d24;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: .3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+}
+
+.card {
+    max-width: 650px;
+    width: 100%;
+    padding: 30px;
+    margin: 30px auto;
+    border-radius: 25px;
+    background: #ffffff10;
+    border: 1px solid #ffffff25;
+    box-shadow: 0 10px 40px #0005;
+}
+
+.photo {
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 4px solid #ff77b7;
+    margin: 20px;
+    display: none;
+}
+
+input {
+    margin: 15px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #ff77b7;
+    background: #ffffff12;
+    color: white;
+    max-width: 90%;
+}
+
+#message {
+    display: none;
+}
+
+#confetti {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.piece {
+    position: absolute;
+    top: -20px;
+    width: 10px;
+    height: 15px;
+    animation: fall 4s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+    }
+}
+
+footer {
+    color: #aaa;
+    padding: 25px;
+}
+</style>
+</head>
+
+<body>
+
+<div id="confetti"></div>
+
+<div class="container">
+
+    <p>✨ A SPECIAL DAY FOR SOMEONE SPECIAL ✨</p>
+
+    <h1>Happy Birthday!</h1>
+
+    <p>
+        Today is your special day.
+        May your life always be full of happiness,
+        love, success and beautiful memories. ❤️
+    </p>
+
+    <button onclick="openSurprise()">
+        Open Your Surprise 🎁
+    </button>
+
+    <div class="card" id="message">
+
+        <h2>Dear Someone Special 💗</h2>
+
+        <img id="photo" class="photo" alt="Birthday photo">
+
+        <br>
+
+        <label for="name">Enter Your Name:</label>
+        <br>
+
+        <input
+            type="text"
+            id="name"
+            placeholder="Write your name"
+            oninput="updateName()"
+        >
+
+        <br>
+
+        <label for="image">Add Your Picture:</label>
+        <br>
+
+        <input
+            type="file"
+            id="image"
+            accept="image/*"
+            onchange="uploadPhoto(event)"
+        >
+
+        <h2 id="person">Someone Special ❤️</h2>
+
+        <p>
+            Happy Birthday! 🎂
+
+            May Allah bless you with endless happiness,
+            good health, success and peace.
+
+            May all your dreams come true.
+            Keep smiling and shining always.
+
+            You deserve all the beautiful things
+            this world has to offer. ❤️
+        </p>
+
+        <h2>Stay Blessed! 🌹</h2>
+
+        <button onclick="celebrate()">
+            Celebrate Again 🎉
+        </button>
+
+    </div>
+
+</div>
+
+<footer>
+    Made with ❤️ Just For You
+</footer>
+
+<script>
+
+function openSurprise() {
+
+    document.getElementById("message").style.display = "block";
+
+    document.getElementById("message").scrollIntoView({
+        behavior: "smooth"
+    });
+
+    celebrate();
+}
+
+function updateName() {
+
+    let name = document.getElementById("name").value;
+
+    document.getElementById("person").innerText =
+        name ? "Dear " + name + " ❤️" : "Someone Special ❤️";
+}
+
+function uploadPhoto(event) {
+
+    let file = event.target.files[0];
+
+    if (!file || !file.type.startsWith("image/")) return;
+
+    let reader = new FileReader();
+
+    reader.onload = function(e) {
+
+        let photo = document.getElementById("photo");
+
+        photo.src = e.target.result;
+        photo.style.display = "inline-block";
+
+    };
+
+    reader.readAsDataURL(file);
+}
+
+function celebrate() {
+
+    let container = document.getElementById("confetti");
+
+    let colors = [
+        "#ff77b7",
+        "#b69aff",
+        "#ffd98a",
+        "#ffffff"
+    ];
+
+    for (let i = 0; i < 100; i++) {
+
+        let piece = document.createElement("div");
+
+        piece.className = "piece";
+
+        piece.style.left = Math.random() * 100 + "vw";
+
+        piece.style.background =
+            colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.animationDuration =
+            (2 + Math.random() * 3) + "s";
+
+        container.appendChild(piece);
+
+        setTimeout(() => piece.remove(), 5000);
+    }
+}
+
+</script>
+
+</body>
+</html>
